@@ -9,6 +9,10 @@ export type Drive = { mode: Mode; previous: Mode; phase: number; since: number }
 
 declare module 'claude-code' {
   interface PluginState {
-    'neon-backdrop': { drive: Drive }
+    'neon-backdrop': {
+      drive: Drive
+      /** A hex color that reads well on this look, for other mods' small print. */
+      accent: string
+    }
   }
 }

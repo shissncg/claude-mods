@@ -8,6 +8,9 @@ import { phaseAt, scene } from './scene'
 const PARKED: Drive = { mode: 'idle', previous: 'idle', phase: 0, since: 0 }
 const drive = atom({ plugin: 'neon-backdrop', key: 'drive' } as const, PARKED)
 
+// Other mods may read this to match the look; turn-timestamp does.
+const accent = atom({ plugin: 'neon-backdrop', key: 'accent' } as const, '')
+
 // How long the horizon stays green or red.
 const SIGNAL_MS = 7000
 
@@ -55,6 +58,7 @@ async function shift($: EngineInterface, mode: Mode): Promise<void> {
 export const register: Register = on => {
   on('session.start', async ($, e, next) => {
     await $.theme.set(LOOK)
+    await update($, accent, () => '#3fd0e0')
     await shift($, 'idle')
 
     return next(e)

@@ -1,11 +1,22 @@
 import { atom, read, update } from 'claude-code'
-import type { Register } from 'claude-code'
+import type { EngineInterface, Register } from 'claude-code'
 
 import type { Stamp } from '../types'
 
 // Each main-loop turn's end: matched to the terminal's end-of-turn row by its
 // duration, and elsewhere to the reply's last text block by its text.
 const stamps = atom({ plugin: 'turn-timestamp', key: 'stamps' } as const, [])
+
+// The color a look publishes to match it; empty with no such look.
+const accent = atom({ plugin: 'neon-backdrop', key: 'accent' } as const, '')
+
+// The look draws on the desktop and mobile apps alone. Everywhere else, `text` follows
+// the person's own theme: dark on a light one, light on a dark one.
+async function inkFor($: EngineInterface, surface: string): Promise<string> {
+  const published = surface === 'desktop' || surface === 'mobile' ? await read($, accent) : ''
+
+  return published === '' ? 'text' : published
+}
 
 function describe(stamp: Stamp): string {
   const parts = [stamp.when, took(stamp.durationMs)]
@@ -85,11 +96,12 @@ export const register: Register = on => {
     drawn.add(stamp.durationMs)
     const { Box, Text } = $.ui.resolve(e)
     const reply = await next(e)
+    const ink = await inkFor($, e.surface)
 
     return (
       <Box flexDirection="column">
         {reply}
-        <Text dimColor>✻ {describe(stamp)}</Text>
+        <Text color={ink}>✻ {describe(stamp)}</Text>
       </Box>
     )
   })
@@ -103,7 +115,8 @@ export const register: Register = on => {
 
     drawn.add(stamp.durationMs)
     const { Text } = $.ui.resolve(e)
+    const ink = await inkFor($, e.surface)
 
-    return <Text dimColor>✻ {describe(stamp)}</Text>
+    return <Text color={ink}>✻ {describe(stamp)}</Text>
   })
 }

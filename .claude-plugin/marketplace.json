@@ -10,7 +10,7 @@
     {
       "name": "turn-timestamp",
       "description": "Ends every turn with the date, time, duration and tool call count",
-      "version": "0.4.0",
+      "version": "0.4.1",
       "source": "./mods/turn-timestamp"
     },
     {
@@ -34,7 +34,7 @@
     {
       "name": "neon-backdrop",
       "description": "Night Drive: a neon road behind the conversation that speeds up while Claude works and lights up when a turn ends or something fails",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "source": "./mods/neon-backdrop"
     }
   ]

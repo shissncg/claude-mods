@@ -1,6 +1,6 @@
 {
   "name": "neon-backdrop",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Night Drive: a neon road behind the conversation that speeds up while Claude works and lights up when a turn ends or something fails",
   "author": {
     "name": "shissncg"
