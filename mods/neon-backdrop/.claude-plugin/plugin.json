@@ -1,6 +1,9 @@
 {
   "name": "neon-backdrop",
-  "version": "0.1.0",
-  "description": "A subtle neon-cyber gradient behind the conversation in the desktop app",
-  "author": { "name": "shissncg" }
+  "version": "0.2.0",
+  "description": "Night Drive: a neon road behind the conversation that speeds up while Claude works and lights up when a turn ends or something fails",
+  "author": {
+    "name": "shissncg"
+  },
+  "types": "./types/index.d.ts"
 }
